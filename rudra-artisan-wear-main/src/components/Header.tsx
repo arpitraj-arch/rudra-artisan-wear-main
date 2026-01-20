@@ -1,0 +1,107 @@
+import { useState } from 'react';
+import { Menu, X, ShoppingBag, Search, User } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const navLinks = [
+    { name: 'New Arrivals', href: '#new-arrivals' },
+    { name: 'About Us', href: '#story' },
+    { name: 'Collections', href: '#collections' },
+    { name: 'Cotton', href: '#cotton' },
+    { name: 'Silk', href: '#silk' },
+    { name: 'Madhubani', href: '#madhubani' },
+  ];
+
+  return (
+    <>
+      {/* Announcement Bar */}
+      <div className="bg-primary text-primary-foreground py-2.5 text-center">
+        <p className="font-body text-xs tracking-widest uppercase">
+          Free Shipping on orders above ₹2000/- | Pan India Delivery
+        </p>
+      </div>
+
+      {/* Main Header */}
+      <header className="sticky top-0 z-50 bg-background border-b border-border">
+        <div className="container-custom">
+          <div className="flex items-center justify-between h-20 md:h-24">
+            {/* Mobile menu button */}
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="lg:hidden p-2 text-foreground hover:text-primary transition-colors"
+              aria-label="Toggle menu"
+            >
+              {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+
+            {/* Desktop Navigation - Left */}
+            <nav className="hidden lg:flex items-center gap-6 flex-1">
+              {navLinks.slice(0, 3).map((link) => (
+                <a key={link.name} href={link.href} className="nav-link">
+                  {link.name}
+                </a>
+              ))}
+            </nav>
+
+            {/* Logo - Center */}
+            <Link to="/" className="flex flex-col items-center">
+              <span className="font-heading text-3xl md:text-4xl font-semibold tracking-wide text-primary">
+                RUDRA
+              </span>
+              <span className="font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground -mt-1">
+                Textile
+              </span>
+            </Link>
+
+            {/* Desktop Navigation - Right */}
+            <nav className="hidden lg:flex items-center gap-6 flex-1 justify-end">
+              {navLinks.slice(3).map((link) => (
+                <a key={link.name} href={link.href} className="nav-link">
+                  {link.name}
+                </a>
+              ))}
+            </nav>
+
+            {/* Actions */}
+            <div className="flex items-center gap-3">
+              <button className="p-2 text-foreground hover:text-primary transition-colors" aria-label="Search">
+                <Search size={20} />
+              </button>
+              <button className="hidden sm:block p-2 text-foreground hover:text-primary transition-colors" aria-label="Account">
+                <User size={20} />
+              </button>
+              <button className="p-2 text-foreground hover:text-primary transition-colors relative" aria-label="Cart">
+                <ShoppingBag size={20} />
+                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-primary text-primary-foreground text-[10px] rounded-full flex items-center justify-center font-medium">
+                  0
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Navigation */}
+        {isMenuOpen && (
+          <div className="lg:hidden bg-background border-t border-border animate-fade-in">
+            <nav className="container-custom py-6 flex flex-col gap-4">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="font-body text-sm tracking-widest uppercase text-foreground hover:text-primary transition-colors py-2"
+                >
+                  {link.name}
+                </a>
+              ))}
+            </nav>
+          </div>
+        )}
+      </header>
+    </>
+  );
+};
+
+export default Header;
