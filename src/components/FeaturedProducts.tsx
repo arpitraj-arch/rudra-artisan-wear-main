@@ -1,0 +1,118 @@
+import { Star } from 'lucide-react';
+import silkImage from '@/assets/collection-silk.jpg';
+import cottonImage from '@/assets/collection-cotton.jpg';
+import madhubaniImage from '@/assets/collection-madhubani.jpg';
+
+const products = [
+  {
+    id: 1,
+    name: 'Madhubani Hand-Painted Bhagalpuri Silk Suit',
+    price: '₹4,999',
+    originalPrice: '₹6,499',
+    image: silkImage,
+    badge: 'Bestseller',
+  },
+  {
+    id: 2,
+    name: 'Pure Cotton Madhubani Print Suit Piece',
+    price: '₹1,999',
+    originalPrice: '₹2,499',
+    image: cottonImage,
+    badge: 'New',
+  },
+  {
+    id: 3,
+    name: 'Traditional Peacock Motif Cotton Suit',
+    price: '₹2,499',
+    originalPrice: null,
+    image: madhubaniImage,
+    badge: null,
+  },
+  {
+    id: 4,
+    name: 'Royal Blue Tussar Silk Suit Piece',
+    price: '₹5,499',
+    originalPrice: '₹6,999',
+    image: silkImage,
+    badge: 'Limited',
+  },
+];
+
+const FeaturedProducts = () => {
+  return (
+    <section className="section-padding bg-secondary/30">
+      <div className="container-custom">
+        {/* Section Header */}
+        <div className="text-center mb-12">
+          <h2 className="font-heading text-3xl md:text-4xl text-foreground mb-3">
+            New Arrivals
+          </h2>
+          <div className="w-16 h-0.5 bg-primary mx-auto" />
+        </div>
+
+        {/* Products Grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+          {products.map((product) => (
+            <div key={product.id} className="card-product group">
+              <div className="relative aspect-[3/4] overflow-hidden bg-background">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                
+                {/* Badge */}
+                {product.badge && (
+                  <span className="absolute top-3 left-3 bg-primary text-primary-foreground px-2.5 py-1 font-body text-[10px] tracking-wider uppercase">
+                    {product.badge}
+                  </span>
+                )}
+
+                {/* Quick Actions */}
+                <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                  <button className="w-full bg-background text-foreground py-2.5 font-body text-xs tracking-widest uppercase hover:bg-primary hover:text-primary-foreground transition-colors">
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+              
+              {/* Product Info */}
+              <div className="py-4 text-center">
+                {/* Rating */}
+                <div className="flex justify-center gap-0.5 mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={12} className="fill-accent text-accent" />
+                  ))}
+                </div>
+                
+                <h3 className="font-body text-sm text-foreground mb-2 line-clamp-2 px-2">
+                  {product.name}
+                </h3>
+                
+                <div className="flex items-center justify-center gap-2">
+                  <span className="font-body text-sm font-medium text-foreground">
+                    {product.price}
+                  </span>
+                  {product.originalPrice && (
+                    <span className="font-body text-xs text-muted-foreground line-through">
+                      {product.originalPrice}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* View All */}
+        <div className="text-center mt-12">
+          <a href="#" className="btn-outline">
+            View All Products
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default FeaturedProducts;

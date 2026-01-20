@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    /* RudraTextile - Clean Cream & Magenta palette inspired by ANYA */
+    --background: 45 30% 98%;
+    --foreground: 0 0% 15%;
+
+    --card: 45 25% 96%;
+    --card-foreground: 0 0% 15%;
+
+    --popover: 45 30% 98%;
+    --popover-foreground: 0 0% 15%;
+
+    /* Deep Magenta/Pink - Primary */
+    --primary: 340 75% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Warm Cream - Secondary */
+    --secondary: 40 30% 94%;
+    --secondary-foreground: 0 0% 20%;
+
+    /* Muted */
+    --muted: 40 20% 92%;
+    --muted-foreground: 0 0% 45%;
+
+    /* Gold Accent */
+    --accent: 38 70% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Kept for compatibility */
+    --gold: 38 70% 50%;
+    --gold-foreground: 0 0% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 340 75% 40%;
+
+    --radius: 0rem;
+
+    /* Sidebar defaults */
+    --sidebar-background: 45 30% 98%;
+    --sidebar-foreground: 0 0% 20%;
+    --sidebar-primary: 340 75% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 30% 94%;
+    --sidebar-accent-foreground: 0 0% 20%;
+    --sidebar-border: 40 20% 88%;
+    --sidebar-ring: 340 75% 40%;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 45 20% 92%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 45 20% 92%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 45 20% 92%;
+
+    --primary: 340 70% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 45 20% 92%;
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 40 15% 60%;
+
+    --accent: 38 65% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --gold: 38 65% 55%;
+    --gold-foreground: 0 0% 8%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 45 20% 92%;
+
+    --border: 0 0% 22%;
+    --input: 0 0% 22%;
+    --ring: 340 70% 55%;
+
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 45 20% 92%;
+    --sidebar-primary: 340 70% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 16%;
+    --sidebar-accent-foreground: 45 20% 92%;
+    --sidebar-border: 0 0% 22%;
+    --sidebar-ring: 340 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-8 py-3 font-body text-sm font-medium tracking-widest uppercase
+           transition-all duration-300 hover:bg-primary/90;
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-foreground border border-foreground px-8 py-3 font-body text-sm font-medium 
+           tracking-widest uppercase transition-all duration-300 hover:bg-foreground hover:text-background;
+  }
+
+  .btn-gold {
+    @apply bg-accent text-accent-foreground px-8 py-3 font-body text-sm font-medium tracking-widest uppercase
+           transition-all duration-300 hover:bg-accent/90;
+  }
+
+  .card-product {
+    @apply bg-background overflow-hidden transition-all duration-500 cursor-pointer;
+  }
+  .card-product:hover {
+    box-shadow: 0 8px 30px -8px hsl(0 0% 0% / 0.1);
+  }
+
+  .section-padding {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .nav-link {
+    @apply font-body text-xs font-medium tracking-[0.2em] uppercase text-foreground/80 
+           hover:text-primary transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 1s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
