@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Menu, X, ShoppingBag, Search, User } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '@/hooks/useAuth';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { user, isAdmin } = useAuth();
 
   const navLinks = [
     { name: 'New Arrivals', href: '#new-arrivals' },
@@ -69,9 +71,21 @@ const Header = () => {
               <button className="p-2 text-foreground hover:text-primary transition-colors" aria-label="Search">
                 <Search size={20} />
               </button>
-              <button className="hidden sm:block p-2 text-foreground hover:text-primary transition-colors" aria-label="Account">
-                <User size={20} />
-              </button>
+              {user ? (
+                isAdmin ? (
+                  <Link to="/admin" className="p-2 text-foreground hover:text-primary transition-colors" aria-label="Admin">
+                    <User size={20} />
+                  </Link>
+                ) : (
+                  <button className="p-2 text-foreground hover:text-primary transition-colors" aria-label="Account">
+                    <User size={20} />
+                  </button>
+                )
+              ) : (
+                <Link to="/auth" className="hidden sm:block p-2 text-foreground hover:text-primary transition-colors" aria-label="Login">
+                  <User size={20} />
+                </Link>
+              )}
               <button className="p-2 text-foreground hover:text-primary transition-colors relative" aria-label="Cart">
                 <ShoppingBag size={20} />
                 <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-primary text-primary-foreground text-[10px] rounded-full flex items-center justify-center font-medium">
@@ -96,6 +110,15 @@ const Header = () => {
                   {link.name}
                 </a>
               ))}
+              {isAdmin && (
+                <Link
+                  to="/admin"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="font-body text-sm tracking-widest uppercase text-primary hover:text-primary/80 transition-colors py-2"
+                >
+                  Admin Panel
+                </Link>
+              )}
             </nav>
           </div>
         )}
