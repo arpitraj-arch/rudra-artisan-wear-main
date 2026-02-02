@@ -45,8 +45,10 @@ export type Database = {
         Row: {
           badge: string | null
           category_id: string | null
+          color: string | null
           created_at: string
           description: string | null
+          fabric_type: string | null
           id: string
           image_url: string | null
           is_active: boolean | null
@@ -55,13 +57,16 @@ export type Database = {
           original_price: number | null
           price: number
           stock: number
+          style: string | null
           updated_at: string
         }
         Insert: {
           badge?: string | null
           category_id?: string | null
+          color?: string | null
           created_at?: string
           description?: string | null
+          fabric_type?: string | null
           id?: string
           image_url?: string | null
           is_active?: boolean | null
@@ -70,13 +75,16 @@ export type Database = {
           original_price?: number | null
           price: number
           stock?: number
+          style?: string | null
           updated_at?: string
         }
         Update: {
           badge?: string | null
           category_id?: string | null
+          color?: string | null
           created_at?: string
           description?: string | null
+          fabric_type?: string | null
           id?: string
           image_url?: string | null
           is_active?: boolean | null
@@ -85,6 +93,7 @@ export type Database = {
           original_price?: number | null
           price?: number
           stock?: number
+          style?: string | null
           updated_at?: string
         }
         Relationships: [

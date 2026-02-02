@@ -1,7 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
-import db, { Product, Category } from '@/lib/database';
+import db from '@/lib/database';
+import type { Tables } from '@/integrations/supabase/types';
 
-export type { Product, Category } from '@/lib/database';
+export type Product = Tables<'products'> & {
+  categories?: { id: string; name: string } | null;
+  fabric_type?: string | null;
+  style?: string | null;
+  color?: string | null;
+};
+
+export type Category = Tables<'categories'>;
 
 export function useProducts() {
   return useQuery({
