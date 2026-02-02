@@ -8,12 +8,12 @@ const Header = () => {
   const { user, isAdmin } = useAuth();
 
   const navLinks = [
-    { name: 'New Arrivals', href: '#new-arrivals' },
-    { name: 'About Us', href: '#story' },
-    { name: 'Collections', href: '#collections' },
-    { name: 'Cotton', href: '#cotton' },
-    { name: 'Silk', href: '#silk' },
-    { name: 'Madhubani', href: '#madhubani' },
+    { name: 'Shop', href: '/shop', isRoute: true },
+    { name: 'New Arrivals', href: '#new-arrivals', isRoute: false },
+    { name: 'About Us', href: '#story', isRoute: false },
+    { name: 'Collections', href: '#collections', isRoute: false },
+    { name: 'Cotton', href: '/shop?fabric=Cotton', isRoute: true },
+    { name: 'Silk', href: '/shop?fabric=Silk', isRoute: true },
   ];
 
   return (
@@ -41,9 +41,15 @@ const Header = () => {
             {/* Desktop Navigation - Left */}
             <nav className="hidden lg:flex items-center gap-6 flex-1">
               {navLinks.slice(0, 3).map((link) => (
-                <a key={link.name} href={link.href} className="nav-link">
-                  {link.name}
-                </a>
+                link.isRoute ? (
+                  <Link key={link.name} to={link.href} className="nav-link">
+                    {link.name}
+                  </Link>
+                ) : (
+                  <a key={link.name} href={link.href} className="nav-link">
+                    {link.name}
+                  </a>
+                )
               ))}
             </nav>
 
@@ -60,9 +66,15 @@ const Header = () => {
             {/* Desktop Navigation - Right */}
             <nav className="hidden lg:flex items-center gap-6 flex-1 justify-end">
               {navLinks.slice(3).map((link) => (
-                <a key={link.name} href={link.href} className="nav-link">
-                  {link.name}
-                </a>
+                link.isRoute ? (
+                  <Link key={link.name} to={link.href} className="nav-link">
+                    {link.name}
+                  </Link>
+                ) : (
+                  <a key={link.name} href={link.href} className="nav-link">
+                    {link.name}
+                  </a>
+                )
               ))}
             </nav>
 
@@ -101,14 +113,25 @@ const Header = () => {
           <div className="lg:hidden bg-background border-t border-border animate-fade-in">
             <nav className="container-custom py-6 flex flex-col gap-4">
               {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsMenuOpen(false)}
-                  className="font-body text-sm tracking-widest uppercase text-foreground hover:text-primary transition-colors py-2"
-                >
-                  {link.name}
-                </a>
+                link.isRoute ? (
+                  <Link
+                    key={link.name}
+                    to={link.href}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="font-body text-sm tracking-widest uppercase text-foreground hover:text-primary transition-colors py-2"
+                  >
+                    {link.name}
+                  </Link>
+                ) : (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="font-body text-sm tracking-widest uppercase text-foreground hover:text-primary transition-colors py-2"
+                  >
+                    {link.name}
+                  </a>
+                )
               ))}
               {isAdmin && (
                 <Link

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import db, { Product, Category } from '@/lib/database';
+import db from '@/lib/database';
+import type { Product, Category } from '@/hooks/useProducts';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -32,6 +33,10 @@ import { Badge } from '@/components/ui/badge';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
+const FABRIC_TYPES = ['Cotton', 'Silk', 'Tussar', 'Linen', 'Khadi'];
+const STYLES = ['Traditional', 'Contemporary', 'Fusion', 'Bridal', 'Casual'];
+const COLORS = ['Red', 'Blue', 'Green', 'Yellow', 'Black', 'White', 'Multicolor'];
+
 const Products = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -49,6 +54,9 @@ const Products = () => {
     stock: '0',
     is_featured: false,
     is_active: true,
+    fabric_type: '',
+    style: '',
+    color: '',
   });
   const { toast } = useToast();
 
@@ -92,6 +100,9 @@ const Products = () => {
       stock: parseInt(formData.stock),
       is_featured: formData.is_featured,
       is_active: formData.is_active,
+      fabric_type: formData.fabric_type || null,
+      style: formData.style || null,
+      color: formData.color || null,
     };
 
     if (editingProduct) {
@@ -164,8 +175,11 @@ const Products = () => {
       image_url: product.image_url || '',
       badge: product.badge || '',
       stock: product.stock.toString(),
-      is_featured: product.is_featured,
-      is_active: product.is_active,
+      is_featured: product.is_featured ?? false,
+      is_active: product.is_active ?? true,
+      fabric_type: product.fabric_type || '',
+      style: product.style || '',
+      color: product.color || '',
     });
     setDialogOpen(true);
   };
@@ -184,6 +198,9 @@ const Products = () => {
       stock: '0',
       is_featured: false,
       is_active: true,
+      fabric_type: '',
+      style: '',
+      color: '',
     });
   };
 
@@ -329,6 +346,69 @@ const Products = () => {
                     }
                     placeholder="e.g., Bestseller, New, Limited"
                   />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="fabric_type">Fabric Type</Label>
+                  <Select
+                    value={formData.fabric_type}
+                    onValueChange={(value) =>
+                      setFormData({ ...formData, fabric_type: value })
+                    }
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select fabric" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-background z-50">
+                      {FABRIC_TYPES.map((fabric) => (
+                        <SelectItem key={fabric} value={fabric}>
+                          {fabric}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="style">Style</Label>
+                  <Select
+                    value={formData.style}
+                    onValueChange={(value) =>
+                      setFormData({ ...formData, style: value })
+                    }
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select style" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-background z-50">
+                      {STYLES.map((style) => (
+                        <SelectItem key={style} value={style}>
+                          {style}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="color">Color</Label>
+                  <Select
+                    value={formData.color}
+                    onValueChange={(value) =>
+                      setFormData({ ...formData, color: value })
+                    }
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select color" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-background z-50">
+                      {COLORS.map((color) => (
+                        <SelectItem key={color} value={color}>
+                          {color}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
               </div>
 
